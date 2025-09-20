@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Donate Today</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Support EDO STATE UNIVERSITY CHARTIY</h1>
+    <p class="sub">Every contribution helps. Thank you! 🫶</p>
+
+    <form id="donation-form">
+      <div class="row">
+        <label for="name">Name (optional)</label>
+        <input id="name" name="name" type="text" placeholder="Jane Doe" />
+      </div>
+
+      <div class="row">
+        <label for="email">Email (for receipt)</label>
+        <input id="email" name="email" type="email" placeholder="jane@example.com" required />
+      </div>
+
+      <div class="row">
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency">
+          <option value="ngn" selected>NGN</option>
+          <option value="eur">EUR</option>
+          <option value="gbp">GBP</option>
+          <option value="usd">USD</option>
+          
+  
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Quick amounts</label>
+        <div class="amounts" id="quick-amounts">
+          <button type="button" data-amount="500">5</button>
+          <button type="button" data-amount="1000">10</button>
+          <button type="button" data-amount="2500">25</button>
+          <button type="button" data-amount="5000">50</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="custom-amount">Or enter a custom amount</label>
+        <div class="amount-input">
+          <span id="currency-symbol">$</span>
+          <input id="custom-amount" name="customAmount" type="number" min="1" step="1" placeholder="10" />
+        </div>
+        <small>Minimum 1. Amounts are in whole units (e.g., “10” = $10).</small>
+      </div>
+
+      <div class="row">
+        <label for="message">Message (optional)</label>
+        <textarea id="message" name="message" rows="3" placeholder="Say something nice…"></textarea>
+      </div>
+
+      <button id="donate-btn" type="submit">Donate</button>
+      <p id="error" class="error" hidden></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>Test cards only in test mode: 4242 4242 4242 4242 · Any future date · Any CVC · Any ZIP</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
